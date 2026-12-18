@@ -25,7 +25,9 @@
   margin-top: var(--space-8);
   font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-muted);
 }
-.meta span::before { content: '·'; color: var(--color-gold); margin-right: 0.6rem; }
+.meta > *::before { content: '·'; color: var(--color-gold); margin-right: 0.6rem; }
+.meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.meta a:hover { color: var(--color-text); }
 
 .calendarWrapper {
   background: var(--color-surface);

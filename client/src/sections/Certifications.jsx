@@ -60,7 +60,7 @@ const FALLBACK = [
   { id: 7,  title: 'Python Programming',                  provider: 'Google',      issued_date: null },
   { id: 8,  title: 'Git & GitHub',                        provider: 'Google',      issued_date: null },
   { id: 9,  title: 'AI Prototyping (Google AI Studio)',   provider: 'Google',      issued_date: null },
-  { id: 10, title: 'ISO 20001 & 9001 Compliant Development', provider: 'ISO',     issued_date: null },
+  { id: 10, title: 'ISO/IEC 27001 & ISO 9001 Compliant Development', provider: 'ISO',     issued_date: null },
 ];
 
 export default function Certifications() {

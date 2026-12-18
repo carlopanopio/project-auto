@@ -16,6 +16,9 @@ import certificationsRoutes from './routes/certifications.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
+// Railway sits behind one proxy hop; without this, rate limits key on the proxy IP
+// and every visitor shares one bucket.
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3001;
 const isProd = process.env.NODE_ENV === 'production';
 
