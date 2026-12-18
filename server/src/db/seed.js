@@ -124,7 +124,7 @@ async function seed() {
         period: '2023 – Present',
         bullets: [
           'Full-stack development across React, Node.js, and cloud infrastructure',
-          'ISO 20001/9001 compliant development practices',
+          'ISO/IEC 27001 and ISO 9001 compliant development practices',
         ],
         sort_order: 2,
       },
@@ -190,7 +190,7 @@ async function seed() {
       { title: 'Python Programming', provider: 'Google', issued_date: null, sort_order: 7 },
       { title: 'Git & GitHub', provider: 'Google', issued_date: null, sort_order: 8 },
       { title: 'AI Prototyping (Google AI Studio)', provider: 'Google', issued_date: null, sort_order: 9 },
-      { title: 'ISO 20001 & 9001 Compliant Development', provider: 'ISO', issued_date: null, sort_order: 10 },
+      { title: 'ISO/IEC 27001 & ISO 9001 Compliant Development', provider: 'ISO', issued_date: null, sort_order: 10 },
     ];
 
     for (const c of certifications) {

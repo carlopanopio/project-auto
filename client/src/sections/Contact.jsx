@@ -18,7 +18,7 @@ export default function Contact() {
             bottlenecks and walk through what's possible — no fluff, no lock-in.
           </p>
           <div className={styles.meta}>
-            <span>hello@automationhub.ph</span>
+            <a href="mailto:hello@automationhub.ph">hello@automationhub.ph</a>
             <span>30-minute discovery call</span>
             <span>fixed-price quotes</span>
           </div>

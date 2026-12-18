@@ -49,9 +49,6 @@ function Scene({ tags, index }) {
       {nodes.length === 0 && (
         <rect x="40" y={y} width="320" height="52" rx="8" fill="var(--color-surface)" stroke="var(--color-accent)" />
       )}
-      <text x="40" y="226" fontFamily="IBM Plex Mono, monospace" fontSize="11" fill="var(--color-muted)">
-        {`run #${(4800 + index * 37).toLocaleString()} · ok`}
-      </text>
     </svg>
   );
 }
