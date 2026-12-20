@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react';
 import { getTestimonials } from '../lib/api.js';
 import styles from './Testimonials.module.css';
 
-const FALLBACK = [
-  { id: 1, client_name: 'Ryan M.', client_title: 'Agency Owner · SnowPros', body: 'I\'ve worked with GHL consultants who knew marketing funnels and others who knew code. AutomationHub is the first team I\'ve found that genuinely knows both. They built a payment sync that our previous developer said was impossible.', rating: 5 },
-];
+const FALLBACK = [];
 
 export default function Testimonials() {
   const [testimonials, setTestimonials] = useState(FALLBACK);
@@ -15,6 +13,7 @@ export default function Testimonials() {
   }, []);
 
   const t = testimonials[Math.min(active, testimonials.length - 1)];
+  if (!t) return null;
 
   return (
     <section id="testimonials" className={`section section-alt ${styles.quote}`} data-anchor>

@@ -67,6 +67,19 @@ CREATE TABLE IF NOT EXISTS certifications (
   sort_order INT DEFAULT 0,
   published BOOLEAN DEFAULT true
 );
+
+-- One-time content fix: the ISMS standard is ISO/IEC 27001 (was written as ISO 20001).
+UPDATE experience
+   SET bullets = array_replace(bullets, 'ISO 20001/9001 compliant development practices', 'ISO/IEC 27001 and ISO 9001 compliant development practices')
+ WHERE 'ISO 20001/9001 compliant development practices' = ANY(bullets);
+UPDATE certifications
+   SET title = 'ISO/IEC 27001 & ISO 9001 Compliant Development'
+ WHERE title = 'ISO 20001 & 9001 Compliant Development';
+-- Catch any other wording edited in the admin panel.
+UPDATE experience
+   SET bullets = ARRAY(SELECT replace(b, 'ISO 20001', 'ISO/IEC 27001') FROM unnest(bullets) WITH ORDINALITY AS u(b, n) ORDER BY n)
+ WHERE array_to_string(bullets, ' ') LIKE '%ISO 20001%';
+UPDATE certifications SET title = replace(title, 'ISO 20001', 'ISO/IEC 27001') WHERE title LIKE '%ISO 20001%';
 `;
 
 async function migrate() {
