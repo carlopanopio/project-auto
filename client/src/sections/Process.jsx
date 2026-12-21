@@ -14,7 +14,7 @@ export default function Process() {
       <div className="container">
         <div className={styles.head}>
           <p className="eyebrow">Process</p>
-          <h2 className="h2">How we <span className="gradient-text">actually</span> work</h2>
+          <h2 className="h2">How we work</h2>
           <p className={`lede ${styles.sub}`}>
             A fixed-price, documented process from audit to handoff.
             No retainers, no lock-in, no black boxes.

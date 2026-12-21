@@ -35,7 +35,7 @@ export default function Experience() {
       <div className="container">
         <div className={styles.head}>
           <p className="eyebrow">Experience</p>
-          <h2 className="h2">Fifteen years, <span className="gradient-text">regulated</span> to freelance</h2>
+          <h2 className="h2">15+ years, regulated to freelance</h2>
           <p className={`lede ${styles.sub}`}>
             Software engineering, QA and automation — from Philippine energy-market
             infrastructure to custom integrations for agencies and service businesses.

@@ -11,7 +11,19 @@ export default function Footer() {
           AutomationHub
         </span>
         <p className={styles.copy}>© {year} AutomationHub.ph · Built for the future of work.</p>
-        <p className={styles.tagline}>automationhub.ph</p>
+        <div className={styles.actions}>
+          <a className={styles.email} href="mailto:hello@automationhub.ph">hello@automationhub.ph</a>
+          <a
+            className="btn btn-primary"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+          >
+            Book a free call
+          </a>
+        </div>
       </div>
     </footer>
   );

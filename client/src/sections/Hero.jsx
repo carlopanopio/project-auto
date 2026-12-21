@@ -55,28 +55,29 @@ export default function Hero() {
           <p className={`eyebrow ${styles.eyebrow}`}>15+ years engineering · Philippines</p>
 
           <h1 className={styles.heading}>
-            We build <span className="gradient-text">integrations</span>{' '}
-            <span className={styles.thin}>typical consultants</span> can't.
+            GoHighLevel &amp; <span className="gradient-text">payment automations</span>{' '}
+            <span className={styles.thin}>that end</span> manual work.
           </h1>
 
           <p className={`lede ${styles.lede}`}>
-            Full-stack automation for agencies and service businesses — custom API connections,
-            advanced GoHighLevel workflows, and no-code systems backed by a software engineering background.
+            We build the integrations typical consultants can't: PayMongo, GCash and Maya payments wired
+            into GHL, advanced workflows and custom APIs for agencies and service businesses, backed by
+            15+ years of software engineering.
           </p>
 
           <div className={styles.actions}>
-            <button type="button" className="btn btn-primary" onClick={() => scrollTo('#portfolio')}>
-              See the work <ArrowIcon />
+            <button type="button" className="btn btn-primary" onClick={() => scrollTo('#contact')}>
+              Book a free 30-min call
             </button>
-            <button type="button" className="btn btn-ghost" onClick={() => scrollTo('#contact')}>
-              Book a free audit
+            <button type="button" className="btn btn-ghost" onClick={() => scrollTo('#portfolio')}>
+              See the work <ArrowIcon />
             </button>
           </div>
 
           <div className={styles.stats}>
             <div className={styles.stat}><div className={styles.statNum}>15+</div><div className={styles.statLabel}>years in software</div></div>
-            <div className={styles.stat}><div className={styles.statNum}>15h+</div><div className={styles.statLabel}>saved per client weekly</div></div>
-            <div className={styles.stat}><div className={styles.statNum}>100%</div><div className={styles.statLabel}>job success rate</div></div>
+            <div className={styles.stat}><div className={styles.statNum}>15h</div><div className={styles.statLabel}>a week saved on a PayMongo + GHL build</div></div>
+            <div className={styles.stat}><div className={styles.statNum}>100%</div><div className={styles.statLabel}>Job Success on Upwork</div></div>
           </div>
         </div>
 
@@ -94,8 +95,8 @@ export default function Hero() {
             </div>
 
             <div className={`${styles.card} ${styles.cardSaved}`} data-speed="-0.12">
-              <div className={styles.lbl}>Manual work removed</div>
-              <div className={styles.big}>15h+ <small>per client · weekly</small></div>
+              <div className={styles.lbl}>Payment to CRM</div>
+              <div className={styles.big}>&lt;3s <small>end to end</small></div>
               <div className={styles.bar}><i /></div>
             </div>
 
@@ -103,7 +104,7 @@ export default function Hero() {
               <span className={styles.dot} aria-hidden="true" />
               <div>
                 <div className={styles.certTitle}>GHL Certified Specialist</div>
-                <div className={styles.certSub}>100% job success on Upwork</div>
+                <div className={styles.certSub}>Workflows · payments · APIs</div>
               </div>
             </div>
           </div>

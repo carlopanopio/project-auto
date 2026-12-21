@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useTheme } from '../../hooks/useTheme.js';
 import styles from './Navbar.module.css';
 
@@ -42,7 +42,24 @@ export function LogoMark() {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [active, setActive] = useState('');
+  const headerRef = useRef(null);
   const { theme, toggle } = useTheme();
+
+  // Highlight the section in view
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const ids = NAV_LINKS.map((l) => l.href);
+    const targets = ids.map((id) => document.querySelector(id)).filter(Boolean);
+    if (!targets.length) return undefined;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -56,10 +73,20 @@ export default function Navbar() {
     const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
     const mq = window.matchMedia('(min-width: 961px)');
     const onChange = (e) => { if (e.matches) setMenuOpen(false); };
+    // Close on a tap outside the header, or once the page scrolls a little
+    const onPointer = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) setMenuOpen(false);
+    };
+    const startY = window.scrollY;
+    const onScroll = () => { if (Math.abs(window.scrollY - startY) > 40) setMenuOpen(false); };
     document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointer);
+    window.addEventListener('scroll', onScroll, { passive: true });
     mq.addEventListener('change', onChange);
     return () => {
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointer);
+      window.removeEventListener('scroll', onScroll);
       mq.removeEventListener('change', onChange);
     };
   }, [menuOpen]);
@@ -67,10 +94,12 @@ export default function Navbar() {
   function scrollTo(href) {
     setMenuOpen(false);
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Keep the address shareable (e.g. /#portfolio) without a jump
+    if (window.history?.replaceState) window.history.replaceState(null, '', href);
   }
 
   return (
-    <header className={`${styles.nav} ${scrolled ? styles.navScrolled : ''} ${menuOpen ? styles.navOpen : ''}`}>
+    <header ref={headerRef} className={`${styles.nav} ${scrolled ? styles.navScrolled : ''} ${menuOpen ? styles.navOpen : ''}`}>
       <div className={`container ${styles.inner}`}>
         <a className={styles.logo} href="/" aria-label="AutomationHub">
           <LogoMark />
@@ -79,10 +108,23 @@ export default function Navbar() {
 
         <nav id="nav-links" className={styles.links} aria-label="Sections">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}>
+            <a
+              key={link.href}
+              href={link.href}
+              className={active === link.href ? styles.linkActive : undefined}
+              aria-current={active === link.href ? 'true' : undefined}
+              onClick={(e) => { e.preventDefault(); scrollTo(link.href); }}
+            >
               {link.label}
             </a>
           ))}
+          <a
+            href="#contact"
+            className={`btn btn-primary ${styles.menuCta}`}
+            onClick={(e) => { e.preventDefault(); scrollTo('#contact'); }}
+          >
+            Book a free call
+          </a>
         </nav>
 
         <div className={styles.right}>
@@ -94,8 +136,9 @@ export default function Navbar() {
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button type="button" className={`btn btn-primary ${styles.cta}`} onClick={() => scrollTo('#contact')}>
-            Book a call
+          <button type="button" className={`btn btn-primary ${styles.cta}`} aria-label="Book a free call" onClick={() => scrollTo('#contact')}>
+            <span className={styles.ctaLong}>Book a free call</span>
+            <span className={styles.ctaShort} aria-hidden="true">Book</span>
           </button>
           <button
             type="button"
