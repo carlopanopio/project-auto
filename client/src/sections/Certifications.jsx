@@ -63,6 +63,22 @@ const FALLBACK = [
   { id: 10, title: 'ISO/IEC 27001 & ISO 9001 Compliant Development', provider: 'ISO',     issued_date: null },
 ];
 
+// Group courses by provider so short courses don't sit level with a platform certification
+function groupByProvider(list) {
+  const groups = [];
+  const index = new Map();
+  list.forEach((c) => {
+    if (!index.has(c.provider)) {
+      index.set(c.provider, groups.length);
+      groups.push({ provider: c.provider, items: [] });
+    }
+    groups[index.get(c.provider)].items.push(c);
+  });
+  return groups;
+}
+
+const FEATURED_PROVIDER = 'GoHighLevel';
+
 export default function Certifications() {
   const [certs, setCerts] = useState(FALLBACK);
 
@@ -70,13 +86,16 @@ export default function Certifications() {
     getCertifications().then((data) => { if (data.length) setCerts(data); }).catch(() => {});
   }, []);
 
+  const featured = certs.filter((c) => c.provider === FEATURED_PROVIDER);
+  const groups = groupByProvider(certs.filter((c) => c.provider !== FEATURED_PROVIDER));
+
   return (
     <section id="certifications" className="section">
       <div className="container">
         <div className={styles.head}>
           <div>
             <p className="eyebrow">Credentials</p>
-            <h2 className="h2">Certified on the <span className="gradient-text">platforms</span> we ship on</h2>
+            <h2 className="h2">Certified on the platforms we ship on</h2>
           </div>
           <p className={`lede ${styles.sub}`}>
             Formal recognition from the platforms and providers we work with daily —
@@ -85,16 +104,42 @@ export default function Certifications() {
         </div>
 
         <div className={styles.grid}>
-          {certs.map((c) => (
-            <div key={c.id} className={styles.card} style={{ '--c': PROVIDER_ACCENT[c.provider] || '#7d8a96' }}>
+          {featured.map((c) => (
+            <div key={c.id} className={`${styles.card} ${styles.featured}`} style={{ '--c': PROVIDER_ACCENT[c.provider] }}>
               <div className={styles.top}>
-                <span className={styles.provider}>{c.provider}</span>
+                <span className={styles.provider}>{c.provider} · Certification</span>
                 <ProviderIcon provider={c.provider} />
               </div>
-              <h3 className={styles.title}>{c.title}</h3>
+              <h3 className={styles.featuredTitle}>{c.title}</h3>
               {c.issued_date && <span className={styles.date}>{c.issued_date}</span>}
             </div>
           ))}
+
+          {groups.map((g) => {
+            const dates = [...new Set(g.items.map((c) => c.issued_date).filter(Boolean))];
+            const single = g.items.length === 1;
+            return (
+              <div key={g.provider} className={styles.card} style={{ '--c': PROVIDER_ACCENT[g.provider] || '#7d8a96' }}>
+                <div className={styles.top}>
+                  <span className={styles.provider}>
+                    {g.provider}{single ? '' : ` · ${g.items.length} courses`}
+                  </span>
+                  <ProviderIcon provider={g.provider} />
+                </div>
+                {single ? (
+                  <h3 className={styles.title}>{g.items[0].title}</h3>
+                ) : (
+                  <>
+                    <h3 className="sr-only">{g.provider} courses</h3>
+                    <ul className={styles.courses}>
+                      {g.items.map((c) => <li key={c.id}>{c.title}</li>)}
+                    </ul>
+                  </>
+                )}
+                {dates.length === 1 && <span className={styles.date}>{dates[0]}</span>}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

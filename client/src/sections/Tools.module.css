@@ -21,8 +21,9 @@
   font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.1rem);
-  color: var(--color-muted);
+  color: var(--color-text);
 }
-.rowB .item { color: var(--color-text); }
+/* Tool names (row A) are what buyers scan for, so they get full strength; practices are secondary */
+.rowB .item { color: var(--color-muted); }
 .item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); }
 .rowB .item::before { background: var(--color-gold); }

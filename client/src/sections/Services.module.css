@@ -21,13 +21,7 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
 }
-.title svg { width: 18px; height: 18px; flex: none; color: var(--color-muted); transition: transform var(--duration-normal) var(--ease-out), color var(--duration-normal); }
-.item:hover .title svg { transform: translate(3px, -3px); color: var(--color-accent); }
 
 .desc { color: var(--color-muted); max-width: 46em; }
 

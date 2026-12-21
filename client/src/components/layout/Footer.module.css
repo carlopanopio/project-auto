@@ -23,7 +23,9 @@
   color: var(--color-text-strong);
 }
 .copy { margin: 0; }
-.tagline { margin: 0; font-family: var(--font-mono); font-size: var(--text-xs); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.email { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+.email:hover { color: var(--color-accent); }
 
 @media (max-width: 360px) {
   .inner { justify-content: center; text-align: center; }

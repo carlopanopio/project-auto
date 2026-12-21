@@ -5,6 +5,7 @@ import { useParallax } from './hooks/useParallax.js';
 
 import Navbar from './components/layout/Navbar.jsx';
 import Footer from './components/layout/Footer.jsx';
+import CtaStrip from './components/layout/CtaStrip.jsx';
 import Hero from './sections/Hero.jsx';
 import Tools from './sections/Tools.jsx';
 import Services from './sections/Services.jsx';
@@ -22,17 +23,20 @@ function PublicSite() {
   useParallax();
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <main id="top">
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Tools />
         <Services />
         <Portfolio />
+        <CtaStrip text="Want an integration like these?" />
         <Demos />
         <Process />
+        <CtaStrip text="Ready to map out your first automation?" />
         <Experience />
-        <Testimonials />
         <Certifications />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

@@ -41,6 +41,10 @@
 }
 .links a { padding-block: 0.4rem; cursor: pointer; transition: color var(--duration-fast); }
 .links a:hover { color: var(--color-text-strong); }
+.links a.linkActive { color: var(--color-text-strong); }
+.menuCta { display: none; }
+
+.ctaShort { display: none; }
 
 .right { display: flex; align-items: center; gap: 0.6rem; }
 .cta { padding: 0.5rem 1rem; min-height: 40px; white-space: nowrap; }
@@ -57,19 +61,27 @@
     flex-direction: column;
     gap: 0;
     padding: var(--space-2) var(--gutter) var(--space-4);
-    background: var(--nav-bg);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    /* Solid panel: a see-through menu let the hero headline show through the links */
+    background: var(--color-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     border-bottom: 1px solid var(--color-border-subtle);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
     font-size: var(--text-base);
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
   }
   .navOpen .links { display: flex; }
   .links a { padding: 0.8rem 0; border-top: 1px solid var(--color-border-subtle); color: var(--color-text); }
   .links a:first-child { border-top: 0; }
+  .links a.menuCta { display: inline-flex; margin-top: var(--space-3); padding: 0.7rem 1.4rem; border-top: 0; color: #fff; }
 }
 
+/* Small phones: keep a short booking button instead of hiding it */
 @media (max-width: 380px) {
-  .cta { display: none; }
+  .cta { padding: 0.45rem 0.85rem; }
+  .ctaLong { display: none; }
+  .ctaShort { display: inline; }
 }
 @media (max-width: 360px) {
   .logo { font-size: 0.95rem; }

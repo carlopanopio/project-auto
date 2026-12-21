@@ -23,13 +23,22 @@
 .meta {
   display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem;
   margin-top: var(--space-8);
-  font-family: var(--font-mono); font-size: 0.78rem; color: var(--color-muted);
+  font-size: var(--text-sm); color: var(--color-text);
 }
-.meta > *::before { content: '·'; color: var(--color-gold); margin-right: 0.6rem; }
-.meta a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.meta a:hover { color: var(--color-text); }
+.meta li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.meta li::before {
+  content: ''; width: 14px; height: 14px; flex: none;
+  background: var(--color-success-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.email { margin-top: var(--space-5); color: var(--color-muted); }
+.email a { color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.email a:hover { color: var(--color-text-strong); }
 
 .calendarWrapper {
+  position: relative;
   background: var(--color-surface);
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-card);
@@ -45,6 +54,20 @@
   background: transparent;
 }
 .light { background: #fff; }
+
+/* Placeholder shown until the calendar finishes loading */
+.skeleton {
+  position: absolute; inset: 0;
+  display: grid; align-content: start; gap: 0.75rem;
+  padding: var(--space-8) var(--space-6);
+  pointer-events: none;
+}
+.skeleton p { color: var(--color-muted); font-size: var(--text-sm); margin-bottom: var(--space-2); }
+.skeleton i { display: block; height: 44px; border-radius: var(--radius-sm); background: var(--color-surface-2); }
+
+.fallback { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-muted); }
+.fallback a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.fallbackSlow { color: var(--color-text); }
 
 @media (max-width: 860px) {
   .inner { grid-template-columns: minmax(0, 1fr); }

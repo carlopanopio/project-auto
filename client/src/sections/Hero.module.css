@@ -60,7 +60,7 @@
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.statLabel { font-size: var(--text-xs); color: var(--color-muted); margin-top: 0.35rem; line-height: 1.35; max-width: 8em; }
+.statLabel { font-size: var(--text-xs); color: var(--color-muted); margin-top: 0.35rem; line-height: 1.35; max-width: 11em; }
 
 /* Floating stack of cards — the foreground parallax layer */
 .stack { position: relative; min-height: 460px; }
@@ -87,7 +87,7 @@
   padding-bottom: 0.5rem; margin-bottom: 0.5rem;
 }
 .req b { color: var(--color-text-strong); font-weight: 500; }
-.ok { color: var(--color-success); }
+.ok { color: var(--color-success-text); }
 .ev { color: var(--color-text); }
 .key { color: var(--color-accent); }
 .amt { color: var(--color-gold); }
@@ -98,7 +98,7 @@
 .lbl { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
 .big {
   font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; letter-spacing: -0.03em;
-  color: var(--color-success); line-height: 1.1; margin-top: 0.4rem;
+  color: var(--color-success-text); line-height: 1.1; margin-top: 0.4rem;
 }
 .big small { font-size: 0.9rem; font-weight: 500; color: var(--color-muted); letter-spacing: 0; margin-left: 0.4rem; }
 .bar { height: 4px; background: var(--color-surface-3); border-radius: 2px; margin-top: 0.9rem; overflow: hidden; }
@@ -110,7 +110,7 @@
 @keyframes fillBar { from { width: 0; } to { width: 78%; } }
 
 .cardCert { left: 6%; bottom: 0; width: min(80%, 250px); display: flex; align-items: center; gap: 0.8rem; }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-success); box-shadow: 0 0 8px var(--color-success); flex: none; animation: blink 2s infinite; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-success); box-shadow: 0 0 8px var(--color-success); flex: none; animation: blink 2s 3; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 .certTitle { font-weight: 500; color: var(--color-text-strong); }
 .certSub { font-size: var(--text-xs); color: var(--color-gold); }
@@ -129,9 +129,11 @@
   .stat { padding-right: 0.6rem; }
   .stat + .stat { padding-left: 0.6rem; }
   .actions > * { flex: 1 1 auto; }
+  /* Phones: the stats row already carries these numbers, so keep only the run log */
+  .cardSaved, .cardCert { display: none; }
 }
 @media (max-width: 360px) {
-  .heading { font-size: clamp(2.1rem, 13vw, 2.8rem); hyphens: auto; }
+  .heading { font-size: clamp(2rem, 10.5vw, 2.4rem); hyphens: auto; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px) + 2rem); padding-bottom: 2.5rem; }
